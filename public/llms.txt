@@ -1,0 +1,33 @@
+# Sculta browser studio
+
+Open the app at ./ in a JavaScript-capable browser. Use browser automation's
+page.evaluate in that same tab. This guide does not itself run commands or
+provide a remote server. Wait for window.sculta, then await window.sculta.ready.
+Commands use the user's current workspace; running a script replaces its editor
+text and scene. Read getCode() first. Do not replace unsaved work without permission.
+
+## Quickstart (browser JavaScript)
+
+```js
+const s = window.sculta;
+await s.ready;
+const obs = await s.run('units("mm")\nplate = box(80,40,8) | cut(cyl(10,20))');
+console.log(obs.text, obs.parts.plate.watertight);
+s.view("Isometric");
+s.animate("Turntable", true);
+```
+
+## API
+
+- getCode(): current Sculta-Pipe source. examples(): array of {id,title,blurb,code}.
+- await loadExample(id): replace script and run a shipped example, e.g. "spur".
+- await run(code, append=false): full rebuild by default. With true, execute as an incremental edit on the current scene. Returns {ok,text,parts,warnings,elapsed_ms,...}. On error, catch the exception, read message, correct and retry. Use named parts; names starting with _ are local helpers.
+- await spec(): {text} with the engine language spec.
+- await inspect(): {observation}. await features(partName): {features}. await lint(): {lint}. Check watertight, non_manifold_edges and boolean_approximate before export.
+- await tx(action, tag="default"): checkpoint, rollback, undo, reset. Transactions affect the model, not the editor. A fresh run clears checkpoints. Use append=true for incremental operations between checkpoint and rollback.
+- view(name): Isometric, Front, Top, Right, Back. animate(mode, playing=true, easing): Turntable, Swing, Tumble, Explode. Optional easing: "Linear", "Ease in", "Ease out", "Ease in-out". Animation is a preview only. Pass false to stop and reset.
+- seek(progress): pause at normalized timeline position 0..1. For a static exploded view use s.animate("Explode", false); s.seek(1). Assemblies separate by mesh, single meshes by disconnected pieces or planar faces. Example: await s.loadExample("box").
+- await exportBytes(format): Uint8Array. await download(format): initiate browser download. Supported: glb, step, stl, obj, 3mf, svg, png. If the editor was changed manually, export first runs that script. Scene export is on by default.
+
+All geometry is processed in a local Web Worker. There is no HTTP modeling endpoint.
+Engine: https://github.com/wrong-nebula/sculta

@@ -1,0 +1,116 @@
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource/jetbrains-mono/latin-400.css";
+@import "tailwindcss";
+@import "tw-animate-css";
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+@theme inline {
+  --color-background: var(--panel);
+  --color-foreground: var(--ink);
+  --color-popover: var(--panel);
+  --color-popover-foreground: var(--ink);
+  --color-accent: var(--hover);
+  --color-accent-foreground: var(--ink);
+  --color-primary: var(--accent);
+  --color-primary-foreground: white;
+  --color-secondary: var(--hover);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--line);
+  --color-muted-foreground: var(--dim);
+  --color-border: var(--line);
+  --color-input: color-mix(in srgb, var(--line), var(--dim) 35%);
+  --color-ring: var(--accent);
+  --color-destructive: #dc362b;
+  --spacing: 4px;
+  --text-sm: 13px;
+  --text-xs: 12px;
+}
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+  body {
+    line-height: 1.45;
+  }
+}
+:root {
+  --panel: white;
+  --bg: #f7f8fa;
+  --line: #e3e5ea;
+  --hover: #f1f2f5;
+  --ink: #191b22;
+  --text: #454852;
+  --dim: #787d8a;
+  --accent: #fa5d21;
+  --contrast: #fff;
+  --blue: #205dbe;
+  --num: #cc521c;
+  --green: #168359;
+  --purple: #923ab2;
+  --comment: #838995;
+  --mono: "JetBrains Mono", monospace;
+  --shadow: 0 2px 5px #1b20290a, 0 1px 2px #1b202909;
+  font:
+    13px "Inter Variable",
+    sans-serif;
+  color: var(--text);
+  background: var(--panel);
+  -webkit-font-smoothing: antialiased;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --panel: #191b20;
+  --bg: #22252c;
+  --line: #34373f;
+  --hover: #2b2e36;
+  --ink: #f0f1f6;
+  --text: #d3d5de;
+  --dim: #a3a7b2;
+  --contrast: #16181d;
+  --blue: #85b7ff;
+  --num: #ffa06b;
+  --green: #56d5a1;
+  --purple: #de99ef;
+  --comment: #9096a4;
+  --shadow: 0 2px 6px #0002;
+}
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+body {
+  margin: 0;
+}
+button,
+[role="menuitem"],
+[role="option"] {
+  cursor: pointer;
+}
+svg.lucide {
+  height: 17px;
+  width: 17px;
+  stroke-width: 1.8;
+  flex-shrink: 0;
+}
+svg.lucide-chevron-down {
+  width: 14px;
+}
+
+pre,
+code {
+  font-family: var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 7px 0;
+}
+a {
+  color: var(--blue);
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+}
