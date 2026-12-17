@@ -1,4 +1,6 @@
-# Sculta browser studio
+# Hibuno 3D
+
+Hibuno 3D, an UI for Sculta 3D Engine by Wrong Nebula.
 
 Open the app at ./ in a JavaScript-capable browser. Use browser automation's
 page.evaluate in that same tab. This guide does not itself run commands or

@@ -1,6 +1,7 @@
-# Sculta Studio
+# Hibuno 3D
 
-A proper browser interface for [Sculta](https://github.com/wrong-nebula/sculta)
+Hibuno 3D, an UI for Sculta 3D Engine by Wrong Nebula — a browser interface
+for [Sculta](https://github.com/wrong-nebula/sculta)
 (`sculta-3d@0.4.7`): write Sculta-Pipe scripts, evaluate them in a Web Worker
 against the prebuilt `sculta.wasm`, preview the resulting scene GLB in
 three.js, inspect watertightness/features/lint, and download
@@ -22,7 +23,14 @@ npm run test:smoke  # Node: every example evals strict-clean + exports
 
 ## Deploy to GitHub Pages
 
-In the repository's **Settings → Pages**, set **Source** to **GitHub Actions**.
+In the repository's **Settings → Pages**, set **Source** to **GitHub Actions**
+(`build_type: workflow` in the Pages API). With **Deploy from a branch**
+(`legacy`) selected instead, GitHub serves the repository's raw source files:
+the root `index.html` loads `/src/main.tsx`, which the browser rejects with
+`Failed to load module script … application/octet-stream` and a blank page.
+The legacy "pages build and deployment" run also races the Actions deploy on
+every push and can overwrite the built site seconds later.
+
 The [Pages workflow](.github/workflows/pages.yml) builds and deploys `dist/`
 on pushes to `main` and can also be run manually from the **Actions** tab.
 The production build contains the compiled JavaScript, worker, WASM, and

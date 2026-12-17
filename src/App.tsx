@@ -470,7 +470,7 @@ export default function App() {
       <header className="row">
         <strong className="row">
           <img src="/favicon.svg" alt="" />
-          Sculta
+          Hibuno 3D
         </strong>
         <span className="slash">/</span>
         <Button
@@ -797,7 +797,7 @@ export default function App() {
           {busy ? "Working…" : ready ? "Engine ready" : "Offline"}
         </span>
         <i />
-        <span>Sculta v0.4.7</span>
+        <span>Sculta 3D Engine v0.4.7 by Wrong Nebula</span>
         <span className="push row">
           {parts.length > 0 && (
             <>
