@@ -20,6 +20,14 @@ npm run lint     # oxlint
 npm run test:smoke  # Node: every example evals strict-clean + exports
 ```
 
+## Deploy to GitHub Pages
+
+In the repository's **Settings → Pages**, set **Source** to **GitHub Actions**.
+The [Pages workflow](.github/workflows/pages.yml) builds and deploys `dist/`
+on pushes to `main` and can also be run manually from the **Actions** tab.
+The production build contains the compiled JavaScript, worker, WASM, and
+favicon that `3d.hibuno.com` needs to load.
+
 ## Studio and agent control
 
 The light/dark switch saves your preference locally. Choose **Examples** for
